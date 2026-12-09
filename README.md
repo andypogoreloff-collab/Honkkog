@@ -1,55 +1,51 @@
 # Hong Kong day route — interactive Mapbox map
 
-Интерактивная карта однодневного маршрута по Гонконгу (14 основных точек).
+Интерактивная карта однодневного маршрута по Гонконгу на 3 января 2027 года.
 
 ## Публикация на GitHub Pages
 
-1. В Mapbox создай новый public token:
-   - URL restriction: `https://andypogoreloff-collab.github.io/*`
-   - scopes: `styles:tiles`, `styles:read`, `fonts:read`
-   - не используй неограниченный Default Public Token.
-2. GitHub → Settings → Secrets and variables → Actions → New repository secret.
-3. Имя секрета: `MAPBOX_TOKEN`; значение — новый ограниченный `pk.` token.
-4. GitHub → Settings → Pages → Build and deployment → Source: GitHub Actions.
-5. Workflow опубликует сайт после push в `main`.
+Mapbox token хранится в GitHub Actions Secret `MAPBOX_TOKEN`; он не включается в репозиторий. После push в `main` GitHub Actions публикует содержимое `site/`.
 
-Ожидаемый адрес: `https://andypogoreloff-collab.github.io/Honkkog/`
-
-Токен не хранится в репозитории: workflow создаёт config.js только во время публикации. Public token виден в браузере, поэтому URL restriction обязателен.
+Ожидаемый адрес: https://andypogoreloff-collab.github.io/Honkkog/
 
 ## Актуальная последовательность
 
-- West Kowloon → Harbour City → Avenue of Stars → Star Ferry → Central Pier 7.
-- Пешком через One Dim Sum, Man Mo Temple и Hollywood Road к Western Market Tram Terminus.
-- Ding Ding eastbound: Western Market → Pedder Street.
-- Пешком к Central Pier 5; двухэтажный Citybus №15 до The Peak.
-- Peak Tower; спуск на Peak Tram до Garden Road; MTR Hong Kong → Kowloon и пешком до West Kowloon.
-- Отправление G6505 по исходному плану — 22:26; время сверить с билетом.
+- West Kowloon Station → Harbour City → памятник Брюсу Ли → Avenue of Stars и набережная.
+- Star Ferry: Tsim Sha Tsui Pier → Central Pier 7.
+- Пешком: Central / Pedder Street / инсталляция Louis Vuitton → Central–Mid-Levels Escalators → One Dim Sum → Man Mo Temple.
+- Пешком к Western Market Tram Stop; Ding Ding eastbound до Causeway Bay / SOGO.
+- Ding Ding westbound обратно до Pedder Street.
+- Двухэтажный Citybus 15C от Pedder Street до Garden Road Peak Tram Station.
+- Peak Tram вверх до Victoria Peak; посещение Peak Tower; Peak Tram вниз до Garden Road.
+- Пешком до Hong Kong Station; MTR до Kowloon Station; пешком до West Kowloon Station.
+- Отправление G6505 — 22:26; время сверить с билетом.
 
 ## Реализовано
 
-- 14 нумерованных точек.
-- Фильтры: пешком, Star Ferry, Ding Ding, Citybus 15, Peak Tram, MTR.
-- Наведение/нажатие на точку или линию показывает информацию.
-- Боковая панель сворачивается; на мобильном открывается как нижняя панель.
-- Citybus 15 от Central Pier 5 до The Peak восстановлен через последовательность официальных остановок и дорожную геометрию Mapbox.
-- Встроено ориентировочное расписание с резервом до поезда G6505.
+- 19 нумерованных точек и отдельные маркеры транспортных узлов/остановок.
+- Цветовые фильтры: пешком, Star Ferry, Ding Ding, Citybus 15C, Peak Tram, MTR.
+- Наведение/нажатие на точку показывает её описание; наведение/нажатие на линию показывает вид транспорта, участок, ориентировочное время и примечание.
+- Панель маршрута сворачивается и не перекрывает карту постоянно; на мобильных устройствах открывается как нижняя панель.
+- В расписании отражён новый порядок точек и возвращение от SOGO на Ding Ding до Pedder Street с пересадкой на Citybus 15C.
+- Citybus 15C имеет официальные остановки Pedder Street и Garden Road Peak Tram Station; это связка до нижнего терминала Peak Tram.
 
 ## Ограничения точности
 
-- Пешие участки рассчитаны по пешеходной сети Mapbox.
-- Линия Citybus 15 построена через последовательность официальных остановок и дорожную сеть Mapbox; это не GPS-трек автобуса.
-- Линия Ding Ding построена по дорожному коридору между остановками; это не GPS-трек трамвая.
-- Линия Peak Tram сглажена по координатам шести станций; точную KML-геометрию следует подставить отдельно.
-- Линия MTR между Hong Kong и Kowloon показана схематично под гаванью.
-- Линия Star Ferry показана как схема перехода между причалами.
+- Пешеходные участки построены по пешеходной сети Mapbox.
+- Линии Ding Ding показаны как схематический коридор по уличной сети, не GPS-трек.
+- Citybus 15C показан по дорожной геометрии Mapbox между официальными остановками, не GPS-трек автобуса.
+- Линии Peak Tram и MTR схематические; линия MTR под гаванью не является точной геометрией тоннеля.
+- Линия Star Ferry схематическая между причалами.
+- Инсталляция Louis Vuitton может быть временной; её наличие к январю 2027 нужно перепроверить.
+- Время движения и расписание транспорта на 3 января 2027 не гарантируются; проверять у операторов перед поездкой.
 
 ## Источники
 
-- Citybus route 15: https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=1&route=15&routenumber=15&routetype=D&searchtype=1&textOnly=true
-- Transport Department KML dataset: https://data.gov.hk/en-data/dataset/hk-td-tis_24-routes-fares-kml
-- Peak Tram KML: https://static.data.gov.hk/td/routes-fares-kml/KML_PTRAM.zip
+- Citybus 15C: https://www.citybus.com.hk/routes/routeinfo.aspx?company=7&intLangID=1&route=15C&routenumber=15&routetype=D&searchtype=1
+- Hong Kong Tramways: https://www.hktramways.com/
+- Star Ferry: https://www.starferry.com.hk/
+- Peak Tram: https://www.thepeak.com.hk/en/getting-to-the-peak/transportation
 - MTR Tung Chung Line: https://www.mtr.com.hk/en/corporate/operations/route_tcl.html
-- West Kowloon Station access: https://www.td.gov.hk/en/transport_in_hong_kong/land_based_cross_boundary_transport/access_to_hong_kong_west_kowloon_station/index.html
+- Mapbox Directions API: https://docs.mapbox.com/api/navigation/directions/
 
 Карта предназначена для планирования и ориентации, а не заменяет актуальные указатели операторов.
