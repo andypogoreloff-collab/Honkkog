@@ -17,13 +17,23 @@
 
 Токен не хранится в репозитории: workflow создаёт config.js только во время публикации. Public token виден в браузере, поэтому URL restriction обязателен.
 
+## Актуальная последовательность
+
+- West Kowloon → Harbour City → Avenue of Stars → Star Ferry → Central Pier 7.
+- Пешком через One Dim Sum, Man Mo Temple и Hollywood Road к Western Market Tram Terminus.
+- Ding Ding eastbound: Western Market → Pedder Street.
+- Пешком к Central Pier 5; двухэтажный Citybus №15 до The Peak.
+- Peak Tower; спуск на Peak Tram до Garden Road; MTR Hong Kong → Kowloon и пешком до West Kowloon.
+- Отправление G6505 по исходному плану — 22:26; время сверить с билетом.
+
 ## Реализовано
 
 - 14 нумерованных точек.
 - Фильтры: пешком, Star Ferry, Ding Ding, Citybus 15, Peak Tram, MTR.
 - Наведение/нажатие на точку или линию показывает информацию.
 - Боковая панель сворачивается; на мобильном открывается как нижняя панель.
-- Citybus 15 восстановлен через последовательность официальных остановок и дорожную геометрию Mapbox.
+- Citybus 15 от Central Pier 5 до The Peak восстановлен через последовательность официальных остановок и дорожную геометрию Mapbox.
+- Встроено ориентировочное расписание с резервом до поезда G6505.
 
 ## Ограничения точности
 
