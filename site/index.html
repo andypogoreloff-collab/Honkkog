@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101923"><title>Гонконг — интерактивный маршрут</title><link href="https://api.mapbox.com/mapbox-gl-js/v3.12.0/mapbox-gl.css" rel="stylesheet"><link href="./style.css" rel="stylesheet"></head>
 <body><div id="map" aria-label="Интерактивная карта маршрута по Гонконгу"></div>
-<div class="topbar"><div class="brand"><span class="brand-mark">HK</span><span><strong>Гонконг · маршрут на день</strong><small>14 точек · интерактивная карта</small></span></div><div id="status" class="status">Подготовка карты…</div></div>
+<div class="topbar"><div class="brand"><span class="brand-mark">HK</span><span><strong>Гонконг · маршрут на день</strong><small>19 точек · интерактивная карта</small></span></div><div id="status" class="status">Подготовка карты…</div></div>
 <button id="panelToggle" class="panel-toggle" type="button" aria-expanded="true">☰ Маршрут</button>
 <aside id="panel" class="panel is-open"><header class="panel-header"><div><div class="eyebrow">3 января 2027 · Hong Kong</div><h1>План маршрута</h1></div><button id="panelClose" class="icon-button" type="button" aria-label="Свернуть панель">×</button></header>
 <section class="panel-section"><div class="section-title">Показывать на карте</div><div class="filters">
 <label><input class="mode-filter" type="checkbox" data-mode="walk" checked><i class="swatch walk"></i>Пешком</label><label><input class="mode-filter" type="checkbox" data-mode="ferry" checked><i class="swatch ferry"></i>Star Ferry</label>
-<label><input class="mode-filter" type="checkbox" data-mode="tram" checked><i class="swatch tram"></i>Ding Ding</label><label><input class="mode-filter" type="checkbox" data-mode="bus" checked><i class="swatch bus"></i>Citybus №15</label>
+<label><input class="mode-filter" type="checkbox" data-mode="tram" checked><i class="swatch tram"></i>Ding Ding</label><label><input class="mode-filter" type="checkbox" data-mode="bus" checked><i class="swatch bus"></i>Citybus 15C</label>
 <label><input class="mode-filter" type="checkbox" data-mode="peaktram" checked><i class="swatch peaktram"></i>Peak Tram</label><label><input class="mode-filter" type="checkbox" data-mode="mtr" checked><i class="swatch mtr"></i>MTR</label></div></section>
 <section class="panel-section"><div class="section-title">Расписание · 3 января 2027</div><div id="scheduleList" class="schedule-list"></div></section>
-<section class="panel-section"><div class="section-title">Точки маршрута · 14</div><div id="pointList" class="item-list"></div></section>
+<section class="panel-section"><div class="section-title">Точки маршрута · 19</div><div id="pointList" class="item-list"></div></section>
 <section class="panel-section"><div class="section-title">Участки пути</div><div id="routeList" class="item-list"></div></section>
 <section class="panel-section"><div class="section-title">Информация</div><div id="details" class="details"><strong>Выбери точку или линию</strong><p>Наведи курсор или коснись объекта на карте.</p></div></section>
 <footer class="panel-footer">Схематические участки Peak Tram и MTR отмечены пунктиром. Подробности точности указаны в карточках.</footer></aside>
