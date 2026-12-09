@@ -18,6 +18,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Validate JavaScript
+        run: |
+          node --check site/main.js
+          node --check site/data.js
       - name: Create public Mapbox config
         env:
           MAPBOX_TOKEN: ${{ secrets.MAPBOX_TOKEN }}
