@@ -1,6 +1,6 @@
 (function(){
 const data=window.HK_ROUTE_DATA,status=document.getElementById('status'),errorBox=document.getElementById('mapError'),panel=document.getElementById('panel'),toggle=document.getElementById('panelToggle'),details=document.getElementById('details'),pointList=document.getElementById('pointList'),routeList=document.getElementById('routeList'),scheduleList=document.getElementById('scheduleList');
-const colors={walk:'#20a66b',ferry:'#2588d9',tram:'#f59e0b',bus:'#e34b4b',peaktram:'#9871e8',mtr:'#8797a6'},names={walk:'Пешком',ferry:'Star Ferry',tram:'Ding Ding',bus:'Citybus 15C',peaktram:'Peak Tram',mtr:'MTR'};
+const colors={walk:'#20a66b',ferry:'#2588d9',tram:'#f59e0b',bus:'#e34b4b',peaktram:'#9871e8',mtr:'#8797a6'},names={walk:'Пешком',ferry:'Star Ferry',tram:'Ding Ding',bus:'Citybus 23',peaktram:'Peak Tram',mtr:'MTR'};
 let map=null,selectedRoute=null;const popup=window.mapboxgl?new mapboxgl.Popup({closeButton:false,closeOnClick:false,offset:12}):null;
 function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function decode(s){let i=0,lat=0,lng=0,out=[];while(i<s.length){let r=0,sh=0,b;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);lat+=(r&1)?~(r>>1):(r>>1);r=0;sh=0;do{b=s.charCodeAt(i++)-63;r|=(b&31)<<sh;sh+=5;}while(b>=32);lng+=(r&1)?~(r>>1):(r>>1);out.push([lng/1e5,lat/1e5]);}return out;}
